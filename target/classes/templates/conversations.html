@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes conversations</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{layout/navbar :: navbar}"></div>
+
+<section class="villes-page">
+    <h1>💬 Mes conversations</h1>
+    <p style="color:var(--gray);margin-bottom:32px">
+        Les touristes peuvent te contacter depuis la page de ta ville.
+        Partage ce lien pour qu'ils te trouvent :
+    </p>
+    <div class="admin-card" style="background:var(--beige);border-radius:12px;padding:24px">
+        <p style="font-weight:600">Ton lien de chat :</p>
+        <code th:text="'/chat/' + ${#authentication.principal.username}"
+              style="background:#fff;padding:8px 16px;border-radius:6px;display:inline-block;margin-top:8px">
+            /chat/...
+        </code>
+    </div>
+</section>
+
+<footer><p>© 2026 HiddenSpots</p></footer>
+</body>
+</html>

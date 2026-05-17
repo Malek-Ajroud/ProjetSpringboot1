@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar">
+  <div class="navbar">
+    <a href="/" class="logo">Hidden<span>Spots</span></a>
+    <div class="nav-links">
+      <a href="/">Accueil</a>
+      <a href="/villes">Villes</a>
+      <a href="/about">À propos</a>
+      <a href="/conseils/publier"
+         sec:authorize="hasRole('LOCAL')"
+         class="btn-secondary">✍️ Publier</a>
+
+      <a href="/admin/regions"
+         sec:authorize="hasRole('ADMIN')"
+         class="btn-secondary">⚙️ Admin</a>
+      <!-- Visible seulement pour LOCAL -->
+      <a href="/mes-conversations"
+         sec:authorize="hasRole('LOCAL')"
+         class="btn-secondary">💬 Mes conversations</a>
+      <a href="/register"
+         sec:authorize="isAnonymous()"
+         class="btn-nav">S'inscrire</a>
+
+      <a href="/logout"
+         sec:authorize="isAuthenticated()"
+         class="btn-nav">Déconnexion</a>
+    </div>
+  </div>
+</nav>
+</body>
+</html>

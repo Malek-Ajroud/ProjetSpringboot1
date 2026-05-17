@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Villes — HiddenSpots</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{layout/navbar :: navbar}"></div>
+
+<section class="villes-page">
+    <h1>Explorer les villes</h1>
+
+    <input type="text" id="search" placeholder="Rechercher une ville..." onkeyup="filtrerVilles()">
+
+    <div class="villes-grid" id="villes-grid">
+        <div class="ville-card" th:each="region : ${regions}" th:data-nom="${region.nom}">
+            <div class="ville-info">
+                <h3 th:text="${region.nom}">Tunis</h3>
+                <h3 th:text="${region.pays}">Tunisie</h3>
+
+                <a th:href="@{/villes/{id}(id=${region.id})}" class="btn-secondary">
+                    Voir les conseils →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <p th:if="${regions == null or #lists.isEmpty(regions)}">
+        Aucune ville disponible pour l'instant.
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 HiddenSpots</p>
+</footer>
+
+<script>
+    function filtrerVilles() {
+        const query = document.getElementById('search').value.toLowerCase();
+        document.querySelectorAll('.ville-card').forEach(card => {
+            const nom = card.dataset.nom.toLowerCase();
+            card.style.display = nom.includes(query) ? 'block' : 'none';
+        });
+    }
+</script>
+</body>
+</html>

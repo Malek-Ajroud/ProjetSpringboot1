@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>HiddenSpots — Explore comme un local</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{layout/navbar :: navbar}"></div>
+
+<section class="hero">
+    <div class="hero-inner">
+        <h1>Découvre les villes avec ceux qui <em>y vivent</em>.</h1>
+        <p>Des conseils authentiques de vrais habitants. Pas de pièges à touristes.</p>
+        <a href="/villes" class="btn-primary">Explorer les villes</a>
+    </div>
+</section>
+
+<section class="how-it-works">
+    <h2>Comment ça marche</h2>
+    <div class="steps">
+        <div class="step">
+            <div class="step-icon">🏙️</div>
+            <h3>Choisis ta ville</h3>
+            <p>Parcours notre sélection de villes et régions.</p>
+        </div>
+        <div class="step">
+            <div class="step-icon">💬</div>
+            <h3>Lis les conseils</h3>
+            <p>Des tips authentiques postés par de vrais habitants.</p>
+        </div>
+        <div class="step">
+            <div class="step-icon">🤝</div>
+            <h3>Contacte un local</h3>
+            <p>Discute directement avec un habitant pour un itinéraire sur mesure.</p>
+        </div>
+    </div>
+</section>
+
+<section class="recent-conseils">
+    <h2>Conseils récents</h2>
+    <div class="conseils-grid" th:if="${conseils != null}">
+        <div class="conseil-card" th:each="conseil : ${conseils}">
+            <span class="categorie" th:text="${conseil.categorie}">FOOD</span>
+            <h3 th:text="${conseil.titre}">Titre du conseil</h3>
+            <p th:text="${conseil.contenu}">Contenu...</p>
+            <div class="card-footer">
+                <span th:text="${conseil.auteur.nom}">Auteur</span>
+                <span th:if="${conseil.auteur.certifie}" class="badge-certifie">✓ Certifié</span>
+                <span class="likes">❤️ <span th:text="${conseil.likes}">0</span></span>
+            </div>
+        </div>
+    </div>
+    <p th:if="${conseils == null or #lists.isEmpty(conseils)}">
+        Aucun conseil pour l'instant. <a href="/register">Rejoins-nous !</a>
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 HiddenSpots — Explore autrement.</p>
+</footer>
+</body>
+</html>

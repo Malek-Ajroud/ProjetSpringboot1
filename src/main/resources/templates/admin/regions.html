@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin — Régions</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{layout/navbar :: navbar}"></div>
+
+<section class="admin-page">
+    <h1>🗺️ Gestion des Régions</h1>
+
+    <!-- Formulaire ajout -->
+    <div class="admin-card">
+        <h2>Ajouter une région</h2>
+        <form th:action="@{/admin/regions/ajouter}" method="post">
+            <div class="form-group">
+                <label>Nom de la ville *</label>
+                <input type="text" name="nom" placeholder="Ex: Tunis" required/>
+            </div>
+            <div class="form-group">
+                <label>Pays *</label>
+                <input type="text" name="pays" placeholder="Ex: Tunisie" required/>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <input type="text" name="description" placeholder="Courte description..."/>
+            </div>
+            <div class="form-group">
+                <label>URL Photo</label>
+                <input type="text" name="photo" placeholder="https://..."/>
+            </div>
+            <button type="submit" class="btn-primary">Ajouter</button>
+        </form>
+    </div>
+
+    <!-- Liste des régions -->
+    <div class="admin-card">
+        <h2>Régions existantes</h2>
+        <table class="admin-table">
+            <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Pays</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="region : ${regions}">
+                <td th:text="${region.nom}">Tunis</td>
+                <td th:text="${region.pays}">Tunisie</td>
+                <td th:text="${region.description}">...</td>
+                <td>
+                    <!-- Supprimer -->
+                    <form th:action="@{/admin/regions/supprimer/{id}(id=${region.id})}" method="post" style="display:inline">
+                        <button type="submit" class="btn-delete"
+                                onclick="return confirm('Supprimer cette région ?')">
+                            🗑️ Supprimer
+                        </button>
+                    </form>
+                    <!-- Modifier -->
+                    <button class="btn-edit" onclick="toggleEdit([[${region.id}]])">
+                        ✏️ Modifier
+                    </button>
+                    <!-- Formulaire modification (caché) -->
+                    <div th:id="'edit-' + ${region.id}" style="display:none;margin-top:10px">
+                        <form th:action="@{/admin/regions/modifier/{id}(id=${region.id})}" method="post">
+                            <input type="text" name="nom" th:value="${region.nom}" required/>
+                            <input type="text" name="pays" th:value="${region.pays}" required/>
+                            <input type="text" name="description" th:value="${region.description}"/>
+                            <input type="text" name="photo" th:value="${region.photo}"/>
+                            <button type="submit" class="btn-primary">Sauvegarder</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <p th:if="${#lists.isEmpty(regions)}">Aucune région pour l'instant.</p>
+    </div>
+</section>
+
+<footer><p>© 2026 HiddenSpots Admin</p></footer>
+
+<script>
+    function toggleEdit(id) {
+        const div = document.getElementById('edit-' + id);
+        div.style.display = div.style.display === 'none' ? 'block' : 'none';
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Publier un conseil</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{layout/navbar :: navbar}"></div>
+
+<section class="auth-page">
+    <div class="auth-card">
+        <h1>✍️ Publier un conseil</h1>
+        <p th:if="${erreur}" class="error" th:text="${erreur}">Erreur</p>
+
+        <form th:action="@{/conseils/publier}" method="post">
+            <div class="form-group">
+                <label>Titre</label>
+                <input type="text" name="titre" placeholder="Ex: Le meilleur restaurant caché de Tunis" required/>
+            </div>
+            <div class="form-group">
+                <label>Contenu</label>
+                <textarea name="contenu" rows="5" placeholder="Décris ton conseil..." required
+                          style="width:100%;padding:12px 16px;border:2px solid var(--beige);border-radius:8px;font-family:'Lato',sans-serif;font-size:1rem;resize:vertical"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Catégorie</label>
+                <select name="categorie">
+                    <option value="FOOD">🍜 Food</option>
+                    <option value="CULTURE">🏛️ Culture</option>
+                    <option value="TRANSPORT">🚌 Transport</option>
+                    <option value="NATURE">🌿 Nature</option>
+                    <option value="SHOPPING">🛍️ Shopping</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Région</label>
+                <select name="regionCible">
+                    <option th:each="region : ${regions}"
+                            th:value="${region.nom}"
+                            th:text="${region.nom}">Tunis</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-primary">Publier</button>
+        </form>
+    </div>
+</section>
+
+<footer><p>© 2026 HiddenSpots</p></footer>
+</body>
+</html>

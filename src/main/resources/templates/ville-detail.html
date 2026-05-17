@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${region.nom}">Ville</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{layout/navbar :: navbar}"></div>
+
+<section class="villes-page">
+  <h1 th:text="${region.nom}">Tunis</h1>
+  <p th:text="${region.description}" style="color:var(--gray);margin-bottom:40px">Description</p>
+
+  <!-- Conseils de cette ville -->
+  <h2 style="margin-bottom:24px">Conseils des locaux</h2>
+
+  <div class="conseils-grid" th:if="${not #lists.isEmpty(conseils)}">
+    <div class="conseil-card" th:each="conseil : ${conseils}">
+      <span class="categorie" th:text="${conseil.categorie}">FOOD</span>
+      <h3 th:text="${conseil.titre}">Titre</h3>
+      <p th:text="${conseil.contenu}">Contenu</p>
+      <div class="card-footer">
+        <span th:text="${conseil.auteur.nom}">Auteur</span>
+        <span th:if="${conseil.auteur.certifie}" class="badge-certifie">✓ Certifié</span>
+        <form th:action="@{/conseils/{id}/like(id=${conseil.id})}" method="post" style="margin-left:auto">
+          <button type="submit" style="background:none;border:none;cursor:pointer;color:var(--terra);font-weight:600">
+            ❤️ <span th:text="${conseil.likes}">0</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <p th:if="${#lists.isEmpty(conseils)}" style="color:var(--gray)">
+    Aucun conseil pour cette ville pour l'instant.
+  </p>
+
+  <div style="margin-top:48px" sec:authorize="hasRole('TOURISTE')">
+    <h2 style="margin-bottom:24px">Contacter un local</h2>
+    <div class="conseils-grid" th:if="${not #lists.isEmpty(locaux)}">
+      <div class="conseil-card" th:each="local : ${locaux}">
+        <h3 th:text="${local.nom}">Nom du local</h3>
+        <span th:if="${local.certifie}" class="badge-certifie">✓ Certifié</span>
+        <p style="color:var(--gray);margin:8px 0">Habitant de
+          <span th:text="${local.region}">Tunis</span>
+        </p>
+        <a th:href="@{/chat/{id}(id=${local.id})}"
+           class="btn-primary" style="margin-top:12px;display:inline-block">
+          💬 Contacter
+        </a>
+      </div>
+    </div>
+    <p th:if="${#lists.isEmpty(locaux)}" style="color:var(--gray)">
+      Aucun local disponible pour cette ville pour l'instant.
+    </p>
+  </div>
+</section>
+
+<footer><p>© 2026 HiddenSpots</p></footer>
+</body>
+</html>
